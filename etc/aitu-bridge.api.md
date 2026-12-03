@@ -23,7 +23,6 @@ export interface AituBridge {
     getCustomBackArrowMode: () => Promise<boolean>;
     getDeviceContacts: () => Promise<GetDeviceContactsResponse>;
     getEmail: () => Promise<GetEmailResponse>;
-    // Warning: (ae-forgotten-export) The symbol "GetExchangeCodeResponse" needs to be exported by the entry point index.d.ts
     getExchangeCode: () => Promise<GetExchangeCodeResponse>;
     getGeo: () => Promise<GetGeoResponse>;
     getMe: () => Promise<GetMeResponse>;
@@ -170,6 +169,14 @@ export interface GetEmailResponse {
     sign: string;
     // (undocumented)
     timestamp: number;
+}
+
+// @public
+export interface GetExchangeCodeResponse {
+    // (undocumented)
+    exchange_code: string;
+    // (undocumented)
+    sign: string;
 }
 
 // @public

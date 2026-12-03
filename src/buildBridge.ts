@@ -212,5 +212,6 @@ export const buildBridge = (): AituBridge => {
     readNFCPassport,
     getDeviceContacts,
     getEmail: () => invoke(EInvokeRequest.getEmail),
+    getExchangeCode: () => invoke(EInvokeRequest.getExchangeCode),
   };
 };

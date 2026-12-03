@@ -23,6 +23,8 @@ export interface AituBridge {
     getCustomBackArrowMode: () => Promise<boolean>;
     getDeviceContacts: () => Promise<GetDeviceContactsResponse>;
     getEmail: () => Promise<GetEmailResponse>;
+    // Warning: (ae-forgotten-export) The symbol "GetExchangeCodeResponse" needs to be exported by the entry point index.d.ts
+    getExchangeCode: () => Promise<GetExchangeCodeResponse>;
     getGeo: () => Promise<GetGeoResponse>;
     getMe: () => Promise<GetMeResponse>;
     getNavigationItemMode: () => Promise<NavigationItemMode>;
@@ -126,6 +128,8 @@ export enum EInvokeRequest {
     getContacts = "GetContacts",
     // (undocumented)
     getEmail = "GetEmail",
+    // (undocumented)
+    getExchangeCode = "getExchangeCode",
     // (undocumented)
     getMe = "GetMe",
     // (undocumented)

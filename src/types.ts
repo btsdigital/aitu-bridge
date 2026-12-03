@@ -252,6 +252,7 @@ export enum EInvokeRequest {
   enablePrivateMessaging = 'EnablePrivateMessaging',
   disablePrivateMessaging = 'DisablePrivateMessaging',
   getEmail = 'GetEmail',
+  getExchangeCode = 'getExchangeCode',
 }
 
 /**
@@ -840,6 +841,12 @@ export interface AituBridge {
    * @returns A promise resolving to a {@link GetEmailResponse} containing user details.
    */
   getEmail: () => Promise<GetEmailResponse>;
+
+  /**
+   * Returns exchange code.
+   * @returns A promise resolving to a {@link GetExchangeCodeResponse} containing user details.
+   */
+  getExchangeCode: () => Promise<GetExchangeCodeResponse>;
 }
 
 /**
@@ -887,6 +894,7 @@ export type InvokableAction =
   | AsyncAction<'invoke', [method: EInvokeRequest.enablePrivateMessaging, data: { appId: string }], EmptyResponse>
   | AsyncAction<'invoke', [method: EInvokeRequest.disablePrivateMessaging, data: { appId: string }], EmptyResponse>
   | AsyncAction<'invoke', [method: EInvokeRequest.getEmail], GetEmailResponse>
+  | AsyncAction<'invoke', [method: EInvokeRequest.getExchangeCode], GetExchangeCodeResponse>
   | AsyncAction<'activateESim', [activationCode: string], SuccessResponse>
   | AsyncAction<'readNFCData', never, string>
   | AsyncAction<'openUserProfile', never, SuccessResponse>
@@ -959,5 +967,10 @@ export interface ActionHandlerFactory {
 export interface GetEmailResponse {
   email: string;
   timestamp: number;
+  sign: string;
+}
+
+export interface GetExchangeCodeResponse {
+  exchange_code: string;
   sign: string;
 }

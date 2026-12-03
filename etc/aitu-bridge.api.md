@@ -23,6 +23,7 @@ export interface AituBridge {
     getCustomBackArrowMode: () => Promise<boolean>;
     getDeviceContacts: () => Promise<GetDeviceContactsResponse>;
     getEmail: () => Promise<GetEmailResponse>;
+    getExchangeCode: () => Promise<GetExchangeCodeResponse>;
     getGeo: () => Promise<GetGeoResponse>;
     getMe: () => Promise<GetMeResponse>;
     getNavigationItemMode: () => Promise<NavigationItemMode>;
@@ -127,6 +128,8 @@ export enum EInvokeRequest {
     // (undocumented)
     getEmail = "GetEmail",
     // (undocumented)
+    getExchangeCode = "getExchangeCode",
+    // (undocumented)
     getMe = "GetMe",
     // (undocumented)
     getPhone = "GetPhone",
@@ -166,6 +169,14 @@ export interface GetEmailResponse {
     sign: string;
     // (undocumented)
     timestamp: number;
+}
+
+// @public
+export interface GetExchangeCodeResponse {
+    // (undocumented)
+    exchange_code: string;
+    // (undocumented)
+    sign: string;
 }
 
 // @public

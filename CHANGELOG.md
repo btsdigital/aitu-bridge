@@ -1,5 +1,11 @@
 # @btsd/aitu-bridge
 
+## 0.13.0
+
+### Minor Changes
+
+- 7bdb40b: New private GetExchangeCode method
+
 ## 0.12.0
 
 ### Minor Changes

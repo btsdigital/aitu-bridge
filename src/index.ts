@@ -16,6 +16,7 @@ export type {
   GetPhoneResponse,
   GetMeResponse,
   GetEmailResponse,
+  GetExchangeCodeResponse,
   ResponseObject,
   GetGeoResponse,
   GetContactsResponse,

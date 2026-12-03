@@ -970,6 +970,11 @@ export interface GetEmailResponse {
   sign: string;
 }
 
+/**
+ * @public
+ *
+ * Exchange code for internal use
+ */
 export interface GetExchangeCodeResponse {
   exchange_code: string;
   sign: string;

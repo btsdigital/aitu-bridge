@@ -128,7 +128,7 @@ export enum EInvokeRequest {
     // (undocumented)
     getEmail = "GetEmail",
     // (undocumented)
-    getExchangeCode = "getExchangeCode",
+    getExchangeCode = "GetExchangeCode",
     // (undocumented)
     getMe = "GetMe",
     // (undocumented)

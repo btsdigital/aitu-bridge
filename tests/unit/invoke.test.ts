@@ -7,6 +7,7 @@ import {
   type AituBridge,
   type EmptyResponse,
   type GetContactsResponse,
+  type GetExchangeCodeResponse,
   type GetMeResponse,
   type GetPhoneResponse,
   type GetUserProfileResponse,
@@ -241,6 +242,25 @@ describe('Android Bridge', () => {
     );
 
     await expect(result).resolves.toEqual(disableNotificationsEvent.data);
+  });
+
+  it('should get exchange code using the backend method name', async () => {
+    // The literal is intentional: the backend registers the method as "GetExchangeCode".
+    const event = {
+      reqId: 'GetExchangeCode:invoke:1',
+      data: { exchange_code: 'code', sign: 'sign' } satisfies GetExchangeCodeResponse,
+      error: null,
+    } as const;
+
+    androidBridge.invoke.mockResponseOnce(event, { delay: 250 });
+
+    const result = aituBridge.getExchangeCode();
+
+    vi.advanceTimersByTime(250);
+
+    expect(androidBridge.invoke).toHaveBeenNthCalledWith(1, 'GetExchangeCode:invoke:1', 'GetExchangeCode', JSON.stringify({}));
+
+    await expect(result).resolves.toEqual(event.data);
   });
 });
 

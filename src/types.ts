@@ -252,7 +252,7 @@ export enum EInvokeRequest {
   enablePrivateMessaging = 'EnablePrivateMessaging',
   disablePrivateMessaging = 'DisablePrivateMessaging',
   getEmail = 'GetEmail',
-  getExchangeCode = 'getExchangeCode',
+  getExchangeCode = 'GetExchangeCode',
 }
 
 /**

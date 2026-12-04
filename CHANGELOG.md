@@ -1,5 +1,11 @@
 # @btsd/aitu-bridge
 
+## 0.13.1
+
+### Patch Changes
+
+- c8700d1: Fix `getExchangeCode`: invoke the backend method as `GetExchangeCode` (was `getExchangeCode`, which failed with "invokePermission method not found")
+
 ## 0.13.0
 
 ### Minor Changes
